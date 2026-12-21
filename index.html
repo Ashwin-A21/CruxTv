@@ -46,26 +46,27 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 
 /* shell: rail on the left, content on the right */
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 12px 16px;border-right:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em;padding:0 10px 20px}
+:root{--hh:64px}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - var(--hh))}
+.side{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));display:flex;flex-direction:column;padding:16px 12px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em;flex:none}
 .brand svg{width:28px;height:28px;flex:none;border-radius:8px}
 .brand i{font-style:normal;font-weight:500;color:var(--mut)}
-nav{display:flex;flex-direction:column;gap:2px}
-nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:9px;text-decoration:none;color:var(--mut);font-weight:550}
+nav{display:flex;gap:4px;margin-left:12px}
+nav a{display:flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:9px;text-decoration:none;color:var(--mut);font-weight:550}
 nav a svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 nav a:hover{background:var(--surf);color:var(--text)}
 nav a[aria-current=page]{background:var(--surf2);color:var(--text)}
 nav a[aria-current=page] svg{color:var(--acc)}
-#cats{flex:1;min-height:0;overflow-y:auto;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#cats{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #cats .cat{display:block;width:100%;text-align:left;padding:7px 12px;border-radius:8px;color:var(--mut);font-size:14px}
 #cats .cat:hover{background:var(--surf);color:var(--text)}
 #cats .cat[aria-pressed=true]{background:var(--surf2);color:var(--text);font-weight:600}
 .chips{display:none}
 
 .col{display:flex;flex-direction:column;min-width:0}
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:14px clamp(16px,2.5vw,32px);background:var(--bg);border-bottom:1px solid var(--line)}
-.search{position:relative;flex:1;max-width:520px}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;height:var(--hh);padding:0 clamp(16px,2.5vw,32px);background:var(--bg);border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1;max-width:480px;margin-left:16px}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .search input{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surf);padding:0 14px 0 40px;outline:none}
 .search input::placeholder{color:var(--mut)}
@@ -170,15 +171,15 @@ footer a{font-weight:600;text-underline-offset:3px}
 .rail .card{flex:none;width:148px;scroll-snap-align:start}
 
 @media(max-width:860px){
-  body{padding-bottom:72px}
+  :root{--hh:0px}
   .app{display:block}
-  .side{position:static;height:auto;padding:14px 16px 4px;border:0}
-  .brand{padding:0}
-  #cats{display:none}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:50;flex-direction:row;gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-  nav a{flex:1;flex-direction:column;justify-content:center;gap:3px;height:52px;padding:0;font-size:12px}
-  .top{padding:10px 16px}
-  select{max-width:150px}
+  .side{display:none}
+  .top{height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 16px}
+  nav{margin:0}
+  nav a{height:36px;padding:0 11px;gap:7px;font-size:14px}
+  nav a svg{width:17px;height:17px}
+  .search{margin-left:0;max-width:none}
+  select{margin-left:0;max-width:150px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chips .cat{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font-size:13.5px;white-space:nowrap}
@@ -197,24 +198,22 @@ footer a{font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <a class="brand" href="/" data-t="tv" aria-label="CruxTv home">
+<header class="top">
+  <a class="brand" href="/" data-t="tv" aria-label="CruxTv home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ff8a3d"/><path d="M43 22a15 15 0 1 0 0 20" fill="none" stroke="#1a0e05" stroke-width="8"/><circle cx="46.5" cy="32" r="4.5" fill="#1a0e05"/></svg>
       <span>Crux<i>Tv</i></span>
     </a>
-    <nav id="tabs" aria-label="Sections">
+  <nav id="tabs" aria-label="Sections">
       <a href="/" data-t="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M10 3l2 3 2-3"/></svg><span>Live TV</span></a>
       <a href="/manga" data-t="manga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span>Manga</span></a>
     </nav>
-    <div id="cats" role="group" aria-label="Categories"></div>
-  </aside>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"></div>
+  <select id="sel" hidden aria-label="Filter"></select>
+</header>
+<div class="app">
+  <aside class="side"><div id="cats" role="group" aria-label="Categories"></div></aside>
 
   <div class="col">
-    <header class="top">
-      <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"></div>
-      <select id="sel" hidden aria-label="Filter"></select>
-    </header>
     <div class="chips" id="chips" role="group" aria-label="Categories"></div>
 
     <main>
