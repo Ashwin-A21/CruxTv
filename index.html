@@ -106,6 +106,14 @@ main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:28px clamp(16px,3v
 .reader .end{padding:18px;text-align:center;background:var(--paper)}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 
+.shelf{margin-bottom:34px}
+.shelf-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.shelf-h button{color:var(--mut);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.shelf-h button:hover{color:var(--acc)}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 6px 14px 4px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.rail .card{flex:none;width:148px;scroll-snap-align:start}
+.rail .card:hover .thumb{box-shadow:4px 4px 0 var(--ink)}
+.shelf-title{margin:6px 0 14px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 footer{border-top:2px solid var(--ink);padding:22px clamp(16px,3vw,40px);color:var(--mut);font-size:12.5px;line-height:1.6}
 footer b{color:var(--ink)}
 
@@ -143,6 +151,7 @@ footer b{color:var(--ink)}
 
 <main>
   <div class="head"><div><h1 id="h1"></h1><p id="note"></p></div><div class="n" id="count"></div></div>
+  <div id="shelves"></div>
   <div class="grid" id="grid"></div>
   <button class="more" id="more" hidden>Load more</button>
 </main>
@@ -189,8 +198,10 @@ function openModal(title, html, onClose) {
   $('#modal').classList.add('show'); document.body.style.overflow = 'hidden'; $('#modal').scrollTop = 0;
 }
 function closeModal() {
+  const was = $('#modal').classList.contains('show');
   $('#modal').classList.remove('show'); document.body.style.overflow = '';
   if (hls) { hls.destroy(); hls = null; } closeHook && closeHook(); closeHook = null; $('#mbody').innerHTML = '';
+  if (was && cur && cur.shelves) cur.shelves();
 }
 $('#mx').onclick = closeModal; $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
@@ -217,7 +228,7 @@ const VIEWS = {};
 function go(t) {
   if (!VIEWS[t]) t = 'tv';
   cur = VIEWS[t]; if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
-  $('#q').value = ''; closeModal(); select(null);
+  $('#q').value = ''; $('#shelves').innerHTML = ''; closeModal(); select(null);
   document.querySelectorAll('#tabs button').forEach(b => b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#q').placeholder = t === 'tv' ? 'Search channels' : 'Search manga';
   cur.init();
@@ -293,9 +304,38 @@ VIEWS.manga = {
     this.load();
   },
   search(q) { this.q = q; this.load(); },
+  listItem(m) { return { title: this.title(m), sub: [m.attributes.year, m.attributes.status].filter(Boolean).join(' · '), label: { ko: 'Manhwa', zh: 'Manhua' }[m.attributes.originalLanguage] || '', img: this.cover(m, 512), open: () => this.open(m) }; },
+  shelf(title, items, onClear) {
+    const el = document.createElement('section'); el.className = 'shelf';
+    el.innerHTML = `<div class="shelf-h"><span>${esc(title)}</span>${onClear ? '<button type="button">Clear</button>' : ''}</div><div class="rail"></div>`;
+    items.forEach(i => el.querySelector('.rail').appendChild(card(i)));
+    if (onClear) el.querySelector('button').onclick = onClear;
+    return el;
+  },
+  async shelves() {
+    const box = $('#shelves'), my = this.stok = (this.stok || 0) + 1;
+    box.innerHTML = '';
+    if (this.q || this.tag) return;
+    const recent = JSON.parse(localStorage.mg_recent || '[]');
+    if (recent.length) box.appendChild(this.shelf('Continue reading', recent.map(r => ({ title: r.t, sub: 'Chapter ' + r.n, img: r.c, open: () => this.openId(r.id) })), () => { localStorage.removeItem('mg_recent'); this.shelves(); }));
+    try {
+      if (!this.latest || Date.now() - this.latest.t > 300000) {
+        const qs = new URLSearchParams({ limit: 14, 'order[latestUploadedChapter]': 'desc' });
+        ['cover_art', 'author'].forEach(x => qs.append('includes[]', x)); ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r)); qs.append('availableTranslatedLanguage[]', 'en');
+        this.latest = { t: Date.now(), d: (await this.md('manga?' + qs)).data };
+      }
+      if (my !== this.stok || this.q || this.tag) return;
+      box.appendChild(this.shelf('Recently updated', this.latest.d.map(m => this.listItem(m))));
+      const t = document.createElement('div'); t.className = 'shelf-title'; t.textContent = 'Browse all'; box.appendChild(t);
+    } catch {}
+  },
+  async openId(id) {
+    try { const d = await this.md('manga/' + id + '?includes[]=cover_art&includes[]=author'); this.open(d.data); } catch { alert('Could not open this title right now.'); }
+  },
   load() {
+    this.shelves();
     feed(async p => {
-      const qs = new URLSearchParams(); qs.set('limit', 30); qs.set('offset', p * 30); qs.append('includes[]', 'cover_art');
+      const qs = new URLSearchParams(); qs.set('limit', 30); qs.set('offset', p * 30); qs.append('includes[]', 'cover_art'); qs.append('includes[]', 'author');
       ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r)); qs.append('availableTranslatedLanguage[]', 'en');
       if (this.q) qs.set('title', this.q); else qs.set('order[' + this.sort + ']', 'desc');
       if (this.tag) qs.append('includedTags[]', this.tag);
@@ -328,12 +368,13 @@ VIEWS.manga = {
       $('#chs').innerHTML = this.chs.map((c, i) => `<button class="btn" data-i="${i}" title="${esc(c.title || '')}">Ch ${esc(c.n)}</button>`).join('');
       $('#chs').onclick = e => { const b = e.target.closest('[data-i]'); if (b) this.read(+b.dataset.i); };
       const saved = +localStorage['mg_' + m.id], start = saved >= 0 && saved < this.chs.length ? saved : 0;
-      $('#cta').innerHTML = `<button class="btn solid" id="go1">${saved > 0 ? 'Continue · Ch ' + esc(this.chs[start].n) : 'Start reading · Ch ' + esc(this.chs[0].n)}</button><button class="btn" id="go2">Latest · Ch ${esc(this.chs[this.chs.length - 1].n)}</button>`;
+      $('#cta').innerHTML = `<button class="btn solid" id="go1">${localStorage['mg_' + m.id] != null ? 'Continue · Ch ' + esc(this.chs[start].n) : 'Start reading · Ch ' + esc(this.chs[0].n)}</button><button class="btn" id="go2">Latest · Ch ${esc(this.chs[this.chs.length - 1].n)}</button>`;
       $('#go1').onclick = () => this.read(start); $('#go2').onclick = () => this.read(this.chs.length - 1);
     } catch { $('#chs') && ($('#chs').textContent = 'Could not load chapters.'); }
   },
   async read(i) {
     const c = this.chs[i]; if (!c) return; this.ci = i; localStorage['mg_' + this.m.id] = i;
+    { const rec = JSON.parse(localStorage.mg_recent || '[]').filter(x => x.id !== this.m.id); rec.unshift({ id: this.m.id, t: this.title(this.m), c: this.cover(this.m, 256), n: c.n }); localStorage.mg_recent = JSON.stringify(rec.slice(0, 12)); }
     document.querySelectorAll('#chs .btn').forEach((b, k) => b.classList.toggle('on', k === i));
     const box = $('#rd'), last = i >= this.chs.length - 1;
     box.innerHTML = `<div class="rbar"><button class="btn" id="rp" ${i ? '' : 'disabled'}>‹ Prev</button><b>Chapter ${esc(c.n)}${c.title ? ' · ' + esc(c.title) : ''}</b><button class="btn" id="rn" ${last ? 'disabled' : ''}>Next ›</button></div><div class="reader"><div class="state" style="color:#aaa">Loading pages…</div></div>`;
