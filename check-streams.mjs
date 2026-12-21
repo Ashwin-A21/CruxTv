@@ -57,8 +57,11 @@ async function worker() {
 await Promise.all(Array.from({ length: CONC }, worker));
 writeFileSync(CACHE, JSON.stringify(cache));
 
+// channels deliberately left off the site (name + country code)
+const EXCLUDE = new Set(['BBC News|UK']);
 const ch = [];
 for (const c of data.ch) {
+  if (EXCLUDE.has(c.n + '|' + c.c)) continue;
   const s = c.s.filter(x => cache[x[0]]);
   if (s.length) ch.push({ ...c, s });
 }

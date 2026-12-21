@@ -397,6 +397,8 @@ VIEWS.tv = {
       this.flag = {}; this.cname = {}; this.catName = {};
       this.data.countries.forEach(c => { this.flag[c[0]] = c[2]; this.cname[c[0]] = c[1]; });
       this.data.cats.forEach(c => this.catName[c[0]] = c[1]);
+      const HIDE = new Set(['BBC News|UK']); // channels left off the site
+      this.data.ch = this.data.ch.filter(c => !HIDE.has(c.n + '|' + c.c));
       this.all = this.data.ch.map(c => ({ ...c, s: https ? c.s.filter(s => s[0].startsWith('https')) : c.s })).filter(c => c.s.length);
     }
     if (!this.pinit) {
@@ -435,7 +437,14 @@ VIEWS.tv = {
       this.list.slice(shown, shown + 60).forEach(c => f.appendChild(card({ img: c.l, title: c.n, sub: (this.cname[c.c] || '') + (c.s[0][1] ? ' · ' + c.s[0][1] : ''), open: () => this.play(c, 0) })));
       shown += 60; grid.appendChild(f); setMore(shown < this.list.length);
     };
-    if (!this.list.length) { grid.innerHTML = '<div class="state">No channels match</div>'; setMore(false); } else more();
+    if (!this.list.length) {
+      setMore(false);
+      const elsewhere = this.country && this.all.some(c => !this.failed.has(c.n + c.c) && (!this.cat || c.g.includes(this.cat)) && (!q || c.n.toLowerCase().includes(q)));
+      grid.innerHTML = elsewhere
+        ? `<div class="state">No channels found in ${esc(this.cname[this.country] || this.country)} for this filter.<br>Do you want to show channels from all countries instead?<br><button type="button" class="btn solid" id="allc" style="margin-top:16px">Show all countries</button></div>`
+        : '<div class="state">No channels match</div>';
+      if (elsewhere) $('#allc').onclick = () => { this.country = ''; this.auto = false; this.explicit = true; localStorage.tvc = ''; $('#sel').value = ''; this.hint(); this.show(); };
+    } else more();
     pager = more;
   },
   play(c, i) {
