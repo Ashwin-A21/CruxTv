@@ -3,8 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CruxTv — live channels and manga</title>
-<meta name="description" content="Free live TV channels from around the world and a manga reader.">
+<title>CruxTv — Watch Live TV Channels Online Free (News, Sports, Movies, Kids)</title>
+<meta name="description" content="Watch 2,400+ free live TV channels from 170+ countries online. News, sports, movies, music, kids and documentary channels, all checked to be working. No sign-up.">
+<meta name="keywords" content="free live tv, watch tv online free, live tv channels, online tv streaming, live news channels, live sports channels, kids tv channels, world tv channels, free iptv, tv by country, read manga online free, manga reader, manhwa online, manhua online, free manga website, CruxTv">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="__ORIGIN____PATH__">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CruxTv">
+<meta property="og:title" content="CruxTv — Watch Live TV Channels Online Free (News, Sports, Movies, Kids)">
+<meta property="og:description" content="Watch 2,400+ free live TV channels from 170+ countries online. News, sports, movies, music, kids and documentary channels, all checked to be working. No sign-up.">
+<meta property="og:url" content="__ORIGIN____PATH__">
+<meta property="og:image" content="__ORIGIN__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CruxTv — free live TV and manga">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CruxTv — Watch Live TV Channels Online Free (News, Sports, Movies, Kids)">
+<meta name="twitter:description" content="Watch 2,400+ free live TV channels from 170+ countries online. News, sports, movies, music, kids and documentary channels, all checked to be working. No sign-up.">
+<meta name="twitter:image" content="__ORIGIN__/og.png">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"__ORIGIN__/#site","url":"__ORIGIN__/","name":"CruxTv","description":"Free live TV channels from around the world and a manga reader.","inLanguage":"en"},
+{"@type":"WebApplication","name":"CruxTv","url":"__ORIGIN__/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Watch 2,400+ free live TV channels and read manga online in your browser."}
+]}</script>
 <style>
 :root{
   --paper:#f2efe6;--card:#fffdf8;--ink:#161513;--mut:#6a665c;--rule:#d9d4c6;--acc:#d9381e;--acc-ink:#fff;--shade:rgba(22,21,19,.55);
@@ -26,9 +50,9 @@ header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2p
 .brand{font-weight:900;font-size:26px;letter-spacing:-.045em;text-decoration:none;display:flex;align-items:baseline;gap:2px}
 .brand b{color:var(--acc)}
 nav{display:flex;height:100%}
-nav button{padding:0 18px;height:100%;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mut)}
-nav button:hover{color:var(--ink)}
-nav button[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+nav a{display:flex;align-items:center;text-decoration:none;padding:0 18px;height:100%;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
 .search{margin-left:auto;width:min(320px,40vw)}
 .search input{width:100%;height:40px;background:transparent;border:0;border-bottom:2px solid var(--ink);padding:0 4px;outline:none}
 .search input::placeholder{color:var(--mut)}
@@ -60,8 +84,16 @@ main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:28px clamp(16px,3v
 .label{position:absolute;left:0;top:0;z-index:2;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 7px;text-transform:uppercase}
 .card b{font-size:14px;line-height:1.25;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card small{color:var(--mut);font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.more{display:block;width:100%;max-width:360px;margin:36px auto 0;height:48px;border:2px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.more:hover{background:var(--ink);color:var(--paper)}
+.sentinel{padding:34px 0 8px;text-align:center;color:var(--mut);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.sentinel[hidden]{display:none}
+.share{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding:18px clamp(16px,3vw,40px);background:var(--card)}
+.share p{font-size:15px}.share p b{font-weight:800}.share p span{color:var(--mut)}
+.btn.wa{background:#25d366;border-color:#25d366;color:#08240f;font-weight:700}
+.btn.wa:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper)!important}
+.about{max-width:1500px;margin:0 auto;padding:36px clamp(16px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;border-top:1px solid var(--rule)}
+.about h2{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.about p{color:var(--mut);font-size:13.5px;max-width:60ch}
+.about a{color:var(--ink)}
 .state{grid-column:1/-1;padding:72px 0;text-align:center;color:var(--mut);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* buttons */
@@ -118,11 +150,12 @@ footer{border-top:2px solid var(--ink);padding:22px clamp(16px,3vw,40px);color:v
 footer b{color:var(--ink)}
 
 @media(max-width:760px){
+  .about{grid-template-columns:1fr}
   .bar{height:auto;flex-wrap:wrap;gap:0 12px;padding-top:10px}
   .brand{font-size:24px;height:40px}
   .search{width:auto;flex:1;margin-left:0}
   nav{order:3;width:calc(100% + 32px);margin:0 -16px;height:44px;border-top:1px solid var(--rule)}
-  nav button{flex:1;margin-bottom:0}
+  nav a{flex:1;justify-content:center;margin-bottom:0}
   .filters{padding-right:0;gap:8px}
   select{margin-right:16px;max-width:140px}
   .grid{grid-template-columns:repeat(2,1fr);gap:18px 12px}
@@ -139,10 +172,10 @@ footer b{color:var(--ink)}
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="#tv" aria-label="CruxTv home">Crux<b>Tv</b></a>
+    <a class="brand" href="/" data-t="tv" aria-label="CruxTv home">Crux<b>Tv</b></a>
     <nav id="tabs" aria-label="Sections">
-      <button data-t="tv">Live TV</button>
-      <button data-t="manga">Manga</button>
+      <a href="/" data-t="tv">Live TV</a>
+      <a href="/manga" data-t="manga">Manga</a>
     </nav>
     <div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"></div>
   </div>
@@ -153,13 +186,21 @@ footer b{color:var(--ink)}
   <div class="head"><div><h1 id="h1"></h1><p id="note"></p></div><div class="n" id="count"></div></div>
   <div id="shelves"></div>
   <div class="grid" id="grid"></div>
-  <button class="more" id="more" hidden>Load more</button>
+  <div class="sentinel" id="sentinel" hidden>Loading more…</div>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet"><div class="sheet-top"><span id="mtitle"></span><button id="mx" aria-label="Close">Close ✕</button></div><div id="mbody"></div></div>
 </div>
 
+<section class="about" aria-label="About CruxTv">
+  <div><h2>Free live TV from around the world</h2><p>Watch news, sports, movies, music, kids and documentary channels from more than 170 countries. Every channel on <a href="/">CruxTv</a> is tested before it is listed, and channels that stop working are hidden automatically. Pick your country or browse by category — no account needed.</p></div>
+  <div><h2>Read manga, manhwa and manhua online</h2><p>Browse by genre, search by title, see what was just updated and continue exactly where you stopped. Chapters are English, read right in your browser through <a href="/manga">the manga reader</a>.</p></div>
+</section>
+<aside class="share" aria-label="Share CruxTv">
+  <p><b>Enjoying CruxTv?</b> <span>Send it to a friend who’d like free live TV and manga.</span></p>
+  <a class="btn wa" id="waBanner" target="_blank" rel="noopener" href="https://wa.me/">Share on WhatsApp</a>
+</aside>
 <footer>
   <b>CruxTv</b> does not host, store or upload any media. It reads publicly available sources (the iptv-org channel directory and the MangaDex API) and
   displays them. All channels, titles and images belong to their respective owners. To have something removed, contact the original source.
@@ -175,7 +216,24 @@ const J = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.st
 const PX = /(^|\.)(mangadex\.org|mangadex\.network)$/;
 const px = u => { try { return u && PX.test(new URL(u).hostname) ? '/img?u=' + encodeURIComponent(u) : u || ''; } catch { return u || ''; } };
 
-let cur = null, token = 0, hls = null, closeHook = null, pager = null;
+let cur = null, token = 0, hls = null, closeHook = null, pager = null, canMore = false, loading = false;
+const ORIGIN = location.origin;
+const wa = text => 'https://wa.me/?text=' + encodeURIComponent(text);
+function updateShare() { $('#waBanner').href = wa((cur === VIEWS.manga ? 'Read manga free on CruxTv: ' : 'Watch free live TV on CruxTv: ') + location.href); }
+// keep the current filters in the address bar so any view can be shared as a link
+function setQuery(obj) {
+  const p = new URLSearchParams(); for (const [k, v] of Object.entries(obj)) if (v) p.set(k, v);
+  const q = p.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); updateShare();
+}
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const MSORT = { followed: 'followedCount', latest: 'latestUploadedChapter', rating: 'rating', new: 'createdAt' };
+$('#waBanner').href = wa('Watch free live TV channels and read manga on CruxTv: ' + ORIGIN + '/');
+
+// infinite scroll: load the next page whenever the bottom sentinel gets close to the viewport
+function setMore(v) { canMore = v; $('#sentinel').hidden = !v; if (v) requestAnimationFrame(checkMore); }
+function checkMore() { if (!canMore || loading || !pager) return; if ($('#sentinel').getBoundingClientRect().top < innerHeight + 700) pager(); }
+new IntersectionObserver(checkMore, { rootMargin: '700px' }).observe($('#sentinel'));
+addEventListener('resize', checkMore);
 
 /* ---------- shared UI ---------- */
 function card({ img, title, sub, label, open }) {
@@ -209,69 +267,96 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 // Paged list. loader(page) -> { items:[cardOpts], more:boolean, total? }
 function feed(loader, cls = '') {
   const my = ++token, grid = $('#grid'); let page = 0;
-  grid.className = 'grid ' + cls; grid.innerHTML = '<div class="state">Loading…</div>'; $('#more').hidden = true;
+  grid.className = 'grid ' + cls; grid.innerHTML = '<div class="state">Loading…</div>'; setMore(false);
   const next = async () => {
+    if (loading) return; loading = true;
     try {
       const r = await loader(page++); if (my !== token) return;
       if (page === 1) { grid.innerHTML = ''; $('#count').textContent = r.total != null ? r.total.toLocaleString() + ' titles' : ''; }
       if (page === 1 && !r.items.length) grid.innerHTML = '<div class="state">Nothing found</div>';
       const f = document.createDocumentFragment(); r.items.forEach(i => f.appendChild(card(i))); grid.appendChild(f);
-      $('#more').hidden = !r.more;
-    } catch (e) { if (my === token) grid.innerHTML = `<div class="state">Couldn’t load this right now (${esc(e.message)}). Try again shortly.</div>`; }
+      setMore(r.more);
+    } catch (e) { if (my === token) { setMore(false); if (page === 1) grid.innerHTML = `<div class="state">Couldn’t load this right now (${esc(e.message)}). Try again shortly.</div>`; } }
+    finally { loading = false; }
   };
   pager = next; next();
 }
-$('#more').onclick = () => pager && pager();
 let tq = 0; $('#q').oninput = e => { clearTimeout(tq); tq = setTimeout(() => cur && cur.search(e.target.value.trim()), 300); };
 
 const VIEWS = {};
-function go(t) {
+const PATHS = { tv: '/', manga: '/manga' };
+const TITLES = { tv: 'CruxTv — Watch Live TV Channels Online Free (News, Sports, Movies, Kids)', manga: 'Read Manga, Manhwa & Manhua Online Free — CruxTv' };
+function viewFromLocation() { if (location.pathname.replace(/\/$/, '') === '/manga') return 'manga'; const h = location.hash.slice(1); return VIEWS[h] ? h : 'tv'; }
+function go(t, push = true) {
   if (!VIEWS[t]) t = 'tv';
-  cur = VIEWS[t]; if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+  cur = VIEWS[t]; const url = PATHS[t];
+  if (location.pathname.replace(/\/$/, '') !== url.replace(/\/$/, '') || location.hash) history[push ? 'pushState' : 'replaceState'](null, '', url);
+  document.title = TITLES[t];
   $('#q').value = ''; $('#shelves').innerHTML = ''; closeModal(); select(null);
-  document.querySelectorAll('#tabs button').forEach(b => b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('#tabs a').forEach(b => b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#q').placeholder = t === 'tv' ? 'Search channels' : 'Search manga';
-  cur.init();
+  scrollTo(0, 0); updateShare(); cur.init();
 }
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.t); };
-addEventListener('hashchange', () => { const t = location.hash.slice(1); if (VIEWS[t] && VIEWS[t] !== cur) go(t); });
+document.addEventListener('click', e => { const a = e.target.closest('a[data-t]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); go(a.dataset.t); } });
+addEventListener('popstate', () => go(viewFromLocation(), false));
 
 /* ---------- LIVE TV ---------- */
+const TZ = {'Asia/Kolkata':'IN','Asia/Calcutta':'IN','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US','America/Phoenix':'US','America/Anchorage':'US','Pacific/Honolulu':'US','America/Detroit':'US','America/Toronto':'CA','America/Vancouver':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA','America/Mexico_City':'MX','America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Bogota':'CO','America/Lima':'PE','America/Santiago':'CL','America/Caracas':'VE','America/Guayaquil':'EC','America/La_Paz':'BO','America/Montevideo':'UY','America/Asuncion':'PY','America/Panama':'PA','America/Costa_Rica':'CR','America/Guatemala':'GT','America/Tegucigalpa':'HN','America/El_Salvador':'SV','America/Santo_Domingo':'DO','America/Havana':'CU','America/Jamaica':'JM','Europe/London':'UK','Europe/Dublin':'IE','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Warsaw':'PL','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Bucharest':'RO','Europe/Sofia':'BG','Europe/Athens':'GR','Europe/Istanbul':'TR','Europe/Kiev':'UA','Europe/Kyiv':'UA','Europe/Moscow':'RU','Europe/Lisbon':'PT','Europe/Belgrade':'RS','Europe/Zagreb':'HR','Europe/Vilnius':'LT','Europe/Riga':'LV','Europe/Tallinn':'EE','Europe/Minsk':'BY','Asia/Dubai':'AE','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Bahrain':'BH','Asia/Muscat':'OM','Asia/Baghdad':'IQ','Asia/Tehran':'IR','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Colombo':'LK','Asia/Kathmandu':'NP','Asia/Bangkok':'TH','Asia/Ho_Chi_Minh':'VN','Asia/Saigon':'VN','Asia/Jakarta':'ID','Asia/Singapore':'SG','Asia/Kuala_Lumpur':'MY','Asia/Manila':'PH','Asia/Hong_Kong':'HK','Asia/Shanghai':'CN','Asia/Taipei':'TW','Asia/Seoul':'KR','Asia/Tokyo':'JP','Asia/Jerusalem':'IL','Asia/Beirut':'LB','Asia/Amman':'JO','Asia/Yangon':'MM','Asia/Phnom_Penh':'KH','Asia/Almaty':'KZ','Asia/Tashkent':'UZ','Asia/Baku':'AZ','Asia/Tbilisi':'GE','Asia/Yerevan':'AM','Africa/Cairo':'EG','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Africa/Casablanca':'MA','Africa/Algiers':'DZ','Africa/Tunis':'TN','Africa/Accra':'GH','Africa/Addis_Ababa':'ET','Africa/Dar_es_Salaam':'TZ','Africa/Kampala':'UG','Australia/Sydney':'AU','Australia/Melbourne':'AU','Australia/Brisbane':'AU','Australia/Perth':'AU','Australia/Adelaide':'AU','Pacific/Auckland':'NZ'};
 VIEWS.tv = {
   data: null, cat: '', country: '', q: '', list: [], failed: new Set(),
   async init() {
     heading('Live TV', 'Every channel here passed a live check. If one stops working it is hidden automatically.');
     if (!this.data) {
       $('#grid').innerHTML = '<div class="state">Loading channels…</div>';
-      try { this.data = await J('data.live.json'); } catch { this.data = await J('data.json'); }
+      this.data = await J('data.live.json');
       this.flag = {}; this.cname = {}; this.catName = {};
       this.data.countries.forEach(c => { this.flag[c[0]] = c[2]; this.cname[c[0]] = c[1]; });
       this.data.cats.forEach(c => this.catName[c[0]] = c[1]);
       this.all = this.data.ch.map(c => ({ ...c, s: https ? c.s.filter(s => s[0].startsWith('https')) : c.s })).filter(c => c.s.length);
     }
+    if (!this.pinit) {
+      this.pinit = true; const P = new URLSearchParams(location.search);
+      if (P.has('cat')) this.cat = P.get('cat'); if (P.has('q')) this.q = P.get('q');
+      if (P.has('country')) { const c = P.get('country'); this.country = c === 'all' ? '' : c.toUpperCase().replace('GB', 'UK'); this.cinit = true; this.auto = false; this.explicit = true; }
+      this.watch = P.get('watch'); this.wc = (P.get('c') || '').toUpperCase();
+    }
+    $('#q').value = this.q;
     const cnt = {}, cc = {};
     this.all.forEach(c => { c.g.forEach(g => cnt[g] = (cnt[g] || 0) + 1); cc[c.c] = (cc[c.c] || 0) + 1; });
     cats([['', 'All'], ...this.data.cats.filter(c => cnt[c[0]]).sort((a, b) => cnt[b[0]] - cnt[a[0]]).map(c => [c[0], c[1]])], this.cat, v => { this.cat = v; this.show(); });
-    select([['', 'All countries'], ...Object.keys(cc).filter(Boolean).sort((a, b) => (this.cname[a] || 'zz').localeCompare(this.cname[b] || 'zz')).map(k => [k, `${this.cname[k] || k} (${cc[k]})`])], this.country, v => { this.country = v; this.show(); });
+    if (!this.cinit) { this.cinit = true; const g = this.guess(cc); this.country = g; this.auto = !!g && localStorage.tvc == null; }
+    this.hint();
+    select([['', 'All countries'], ...Object.keys(cc).filter(Boolean).sort((a, b) => (this.cname[a] || 'zz').localeCompare(this.cname[b] || 'zz')).map(k => [k, `${this.cname[k] || k} (${cc[k]})`])], this.country, v => { this.country = v; this.auto = false; this.explicit = true; localStorage.tvc = v; this.hint(); this.show(); });
     this.show();
+    if (this.watch) { const w = this.watch, c0 = this.all.find(c => c.n === w && (!this.wc || c.c === this.wc)); this.watch = null; if (c0) this.play(c0, 0); }
   },
+  sync() { setQuery({ cat: this.cat, country: this.explicit ? (this.country || 'all') : '', q: this.q }); },
+  guess(cc) {
+    const saved = localStorage.tvc; if (saved != null) return saved === '' || cc[saved] ? saved : '';
+    let c = ''; try { c = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || ''; } catch {}
+    if (!c) for (const l of navigator.languages || [navigator.language || '']) { const m = /-([A-Za-z]{2})$/.exec(l); const r = m && m[1].toUpperCase().replace('GB', 'UK'); if (r && cc[r]) { c = r; break; } }
+    return cc[c] ? c : '';
+  },
+  hint() { $('#note').textContent = this.auto && this.country ? `Showing channels from ${this.cname[this.country] || this.country}, based on your location. Choose “All countries” in the menu to see everything.` : 'Every channel here passed a live check. If one stops working it is hidden automatically.'; },
   search(q) { this.q = q; this.show(); },
   show() {
+    this.sync();
     const q = this.q.toLowerCase(); token++;
     this.list = this.all.filter(c => !this.failed.has(c.n + c.c) && (!this.cat || c.g.includes(this.cat)) && (!this.country || c.c === this.country) && (!q || c.n.toLowerCase().includes(q)));
-    const grid = $('#grid'); grid.className = 'grid tv'; grid.innerHTML = ''; let shown = 0;
+    const grid = $('#grid'); grid.className = 'grid tv'; grid.innerHTML = ''; let shown = 0; setMore(false);
     $('#count').textContent = this.list.length.toLocaleString() + ' channels';
     const more = () => {
       const f = document.createDocumentFragment();
       this.list.slice(shown, shown + 60).forEach(c => f.appendChild(card({ img: c.l, title: c.n, sub: (this.cname[c.c] || '') + (c.s[0][1] ? ' · ' + c.s[0][1] : ''), open: () => this.play(c, 0) })));
-      shown += 60; grid.appendChild(f); $('#more').hidden = shown >= this.list.length;
+      shown += 60; grid.appendChild(f); setMore(shown < this.list.length);
     };
-    if (!this.list.length) { grid.innerHTML = '<div class="state">No channels match</div>'; $('#more').hidden = true; } else more();
+    if (!this.list.length) { grid.innerHTML = '<div class="state">No channels match</div>'; setMore(false); } else more();
     pager = more;
   },
   play(c, i) {
     openModal('Now playing', `<div class="pad"><div class="frame"><video id="v" controls autoplay playsinline></video><div class="cover-msg" id="ovl">Loading stream…</div></div>
       <h2 class="title">${esc(c.n)}</h2><p class="sub">${esc(this.cname[c.c] || '')} · ${esc(c.g.map(g => this.catName[g]).filter(Boolean).join(', ') || 'General')}</p>
+      <div class="srcs"><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa('Watching ' + c.n + ' live on CruxTv: ' + ORIGIN + '/?watch=' + encodeURIComponent(c.n) + (c.c ? '&c=' + c.c : '')))}">Share on WhatsApp</a></div>
       ${c.s.length > 1 ? `<div class="srcs">${c.s.map((s, n) => `<button class="btn ${n === i ? 'on' : ''}" data-s="${n}">Source ${n + 1}${s[1] ? ' · ' + esc(s[1]) : ''}</button>`).join('')}</div>` : ''}</div>`);
     $('#mbody').onclick = e => { const b = e.target.closest('[data-s]'); if (b) this.play(c, +b.dataset.s); };
     const v = $('#v'), ovl = $('#ovl'), url = c.s[i][0]; let dead = false;
@@ -298,11 +383,21 @@ VIEWS.manga = {
   md: p => J('/md/' + p),
   async init() {
     heading('Manga', 'Read free in your browser. Chapters come from MangaDex, uploaded by scanlation groups and official publishers.');
-    select([['followedCount', 'Most followed'], ['latestUploadedChapter', 'Latest updates'], ['rating', 'Top rated'], ['createdAt', 'Newest']], this.sort, v => { this.sort = v; this.load(); });
     if (!this.tags) { try { this.tags = (await this.md('manga/tag')).data.filter(t => t.attributes.group === 'genre').map(t => [t.id, t.attributes.name.en]).sort((a, b) => a[1].localeCompare(b[1])); } catch { this.tags = []; } }
+    if (!this.pinit) {
+      this.pinit = true; const P = new URLSearchParams(location.search);
+      if (MSORT[P.get('sort')]) this.sort = MSORT[P.get('sort')];
+      if (P.has('q')) this.q = P.get('q');
+      if (P.has('genre')) { const t = this.tags.find(t => slug(t[1]) === P.get('genre')); if (t) this.tag = t[0]; }
+      this.openOnLoad = P.get('id');
+    }
+    $('#q').value = this.q;
+    select([['followedCount', 'Most followed'], ['latestUploadedChapter', 'Latest updates'], ['rating', 'Top rated'], ['createdAt', 'Newest']], this.sort, v => { this.sort = v; this.load(); });
     cats([['', 'All'], ...this.tags], this.tag, v => { this.tag = v; this.load(); });
     this.load();
+    if (this.openOnLoad) { const id = this.openOnLoad; this.openOnLoad = null; this.openId(id); }
   },
+  sync() { const rev = Object.keys(MSORT).find(k => MSORT[k] === this.sort); setQuery({ genre: this.tag ? slug((this.tags.find(t => t[0] === this.tag) || [0, ''])[1]) : '', sort: rev === 'followed' ? '' : rev, q: this.q }); },
   search(q) { this.q = q; this.load(); },
   listItem(m) { return { title: this.title(m), sub: [m.attributes.year, m.attributes.status].filter(Boolean).join(' · '), label: { ko: 'Manhwa', zh: 'Manhua' }[m.attributes.originalLanguage] || '', img: this.cover(m, 512), open: () => this.open(m) }; },
   shelf(title, items, onClear) {
@@ -333,6 +428,7 @@ VIEWS.manga = {
     try { const d = await this.md('manga/' + id + '?includes[]=cover_art&includes[]=author'); this.open(d.data); } catch { alert('Could not open this title right now.'); }
   },
   load() {
+    this.sync();
     this.shelves();
     feed(async p => {
       const qs = new URLSearchParams(); qs.set('limit', 30); qs.set('offset', p * 30); qs.append('includes[]', 'cover_art'); qs.append('includes[]', 'author');
@@ -354,7 +450,7 @@ VIEWS.manga = {
         <div class="facts"><span><b>Rating</b><i id="rate" style="font-style:normal">…</i></span><span><b>Status</b>${esc(a.status)}</span>${a.year ? `<span><b>Year</b>${a.year}</span>` : ''}${author ? `<span><b>By</b>${esc(author)}</span>` : ''}</div>
         <div class="tags">${tags.slice(0, 8).map(t => `<span>${esc(t)}</span>`).join('')}</div>
         <p class="desc">${esc((a.description.en || 'No description available.').split('\n---')[0].slice(0, 520))}</p>
-        <div class="cta" id="cta"></div></div></div>
+        <div class="cta" id="cta"></div><div class="cta"><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa('Reading ' + this.title(m) + ' free on CruxTv: ' + ORIGIN + '/manga?id=' + m.id))}">Share on WhatsApp</a></div></div></div>
       <div id="rd"></div>
       <div class="h3">Chapters <span id="cn"></span></div><div class="chs" id="chs"><span class="mono" style="color:var(--mut)">Loading…</span></div></div>`);
     this.md('statistics/manga/' + m.id).then(s => { const r = s.statistics[m.id]; $('#rate') && ($('#rate').textContent = (r.rating.average ? r.rating.average.toFixed(1) + ' / 10' : '–') + (r.follows ? ' · ' + (r.follows > 999 ? (r.follows / 1000).toFixed(1) + 'k' : r.follows) + ' follows' : '')); }).catch(() => $('#rate') && ($('#rate').textContent = '–'));
@@ -389,7 +485,7 @@ VIEWS.manga = {
   }
 };
 
-go(location.hash.slice(1));
+go(viewFromLocation(), false);
 </script>
 </body>
 </html>
