@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = process.env.PORT || 8080;
-const mime = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.ico': 'image/x-icon' };
+const mime = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.ico': 'image/x-icon' };
 const IMG_HOSTS = /(^|\.)(mangadex\.org|mangadex\.network)$/;
-const PUBLIC_FILES = new Set(['/data.live.json', '/og.png', '/favicon.svg', '/llms.txt']);
+const PUBLIC_FILES = new Set(['/data.live.json', '/og.png', '/og-manga.jpg', '/favicon.svg', '/llms.txt']);
 
 const PAGES = {
   '/': {
@@ -28,6 +28,7 @@ const PAGES = {
     desc: 'Read manga, manhwa and manhua free in your browser. Browse by genre, see the latest updates, and pick up exactly where you left off. English chapters from MangaDex.',
     keywords: 'read manga online free, manga reader, manhwa online, manhua online, free manga website, latest manga updates, manga by genre, continue reading manga, CruxTv manga',
     h1: 'Manga',
+    image: '/og-manga.jpg',
     about: [
       ['Read manga, manhwa and manhua online', 'Browse thousands of titles in English right in your browser. Sort by most followed, latest updates, top rated or newest, and search by title. Chapters come from <a href="https://mangadex.org" rel="noopener">MangaDex</a>, uploaded by scanlation groups and official publishers.'],
       ['Browse by genre', 'Filter by action, adventure, comedy, drama, fantasy, horror, isekai, mystery, psychological, romance, sci-fi, slice of life, sports and more. Each title shows its rating, status, year, author and tags before you start reading.'],
@@ -76,7 +77,7 @@ http.createServer(async (req, res) => {
     if (PAGES[path.replace(/\/$/, '') || '/']) {
       const key = path.replace(/\/$/, '') || '/', pg = PAGES[key];
       let html = await readFile(join(root, 'index.html'), 'utf8');
-      html = html.replaceAll('__ORIGIN__', o).replaceAll('__PATH__', key === '/' ? '/' : key)
+      html = html.replaceAll('__ORIGIN__', o).replaceAll('__PATH__', key === '/' ? '/' : key).replaceAll('/og.png', pg.image || '/og.png')
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${escAttr(pg.title)}</title>`)
         .replace(/(<meta name="description" content=")[^"]*"/, `$1${escAttr(pg.desc)}"`)
         .replace(/(<meta name="keywords" content=")[^"]*"/, `$1${escAttr(pg.keywords)}"`)
