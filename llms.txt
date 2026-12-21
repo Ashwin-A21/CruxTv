@@ -13,6 +13,7 @@
 - Languages: the interface is in English; channels and manga are in many languages, manga chapters in English.
 - Content ownership: all channels, titles and images belong to their respective owners. CruxTv only displays publicly available sources and links to nothing paid or pirated by design.
 - Data sources: iptv-org (https://github.com/iptv-org/iptv) for TV channels, MangaDex (https://api.mangadex.org/docs/) for manga.
+- Built by Cruxia (https://cruxia.tech).
 - Channel list: refreshed by re-running a stream checker; the list is a snapshot and individual channels can go offline at any time.
 
 ## Machine-readable
