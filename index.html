@@ -90,12 +90,12 @@ main{flex:1;width:100%;max-width:1400px;padding:28px clamp(16px,2.5vw,32px) 48px
 .card small{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tv .card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px;gap:3px;transition:border-color .15s}
 .tv .card:hover,.tv .card:focus-visible{border-color:var(--mut)}
-.tv .thumb{aspect-ratio:16/10;background:#757c89;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:8px}
-.tv .thumb img{object-fit:contain}
+.tv .thumb{aspect-ratio:16/10;background:var(--bg);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:8px}
+.tv .thumb img{object-fit:contain;filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(0,0,0,.35))}
 .tv .card:hover .thumb img{transform:none}
 .tv .card b{-webkit-line-clamp:1}
 .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:30px;color:var(--mut);opacity:.55}
-.tv .ini{color:#c3c8d0}
+.tv .ini{color:var(--mut);opacity:.5}
 .label{position:absolute;left:8px;top:8px;z-index:2;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
 .sentinel,.state{color:var(--mut);font-size:14px;text-align:center}
 .sentinel{padding:34px 0 8px}
