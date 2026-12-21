@@ -235,10 +235,10 @@ footer a{font-weight:600;text-underline-offset:3px}
       <div class="sentinel" id="sentinel" hidden>Loading more…</div>
     </main>
 
-    <section class="about" aria-label="About CruxTv">
+    <!--about--><section class="about" aria-label="About CruxTv">
       <div><h2>Free live TV from around the world</h2><p>Watch news, sports, movies, music, kids and documentary channels from more than 170 countries. Every channel on <a href="/">CruxTv</a> is tested before it is listed, and channels that stop working are hidden automatically. Pick your country or browse by category — no account needed.</p></div>
       <div><h2>Read manga, manhwa and manhua online</h2><p>Browse by genre, search by title, see what was just updated and continue exactly where you stopped. Chapters are English, read right in your browser through <a href="/manga">the manga reader</a>.</p></div>
-    </section>
+    </section><!--/about-->
     <aside class="share" aria-label="Share CruxTv">
       <p><b>Enjoying CruxTv?</b> <span>Send it to a friend who’d like free live TV and manga.</span></p>
       <a class="btn wa" id="waBanner" target="_blank" rel="noopener" href="https://wa.me/">Share on WhatsApp</a>
@@ -364,6 +364,14 @@ const VIEWS = {};
 const PATHS = { tv: '/', manga: '/manga' };
 const TITLES = { tv: 'CruxTv — Watch Live TV Channels Online Free (News, Sports, Movies, Kids)', manga: 'Read Manga, Manhwa & Manhua Online Free — CruxTv' };
 function viewFromLocation() { if (location.pathname.replace(/\/$/, '') === '/manga') return 'manga'; const h = location.hash.slice(1); return VIEWS[h] ? h : 'tv'; }
+const aboutCache = {};
+// the text under the page is written per page by the server; fetch the matching one when switching tabs
+async function swapAbout(url) {
+  try {
+    if (!aboutCache[url]) { const h = await (await fetch(url)).text(); const m = h.match(/<section class="about"[\s\S]*?<\/section>/); aboutCache[url] = m && m[0]; }
+    if (aboutCache[url] && url === PATHS[cur === VIEWS.manga ? 'manga' : 'tv']) document.querySelector('.about').outerHTML = aboutCache[url];
+  } catch {}
+}
 function go(t, push = true) {
   if (!VIEWS[t]) t = 'tv';
   cur = VIEWS[t]; const url = PATHS[t];
@@ -372,7 +380,7 @@ function go(t, push = true) {
   $('#q').value = ''; $('#shelves').innerHTML = ''; closeModal(); closeDrawer(); select(null);
   document.querySelectorAll('#tabs a').forEach(b => b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#q').placeholder = t === 'tv' ? 'Search channels' : 'Search manga';
-  scrollTo(0, 0); updateShare(); cur.init();
+  scrollTo(0, 0); updateShare(); swapAbout(url); cur.init();
 }
 document.addEventListener('click', e => { const a = e.target.closest('a[data-t]'); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); go(a.dataset.t); } });
 addEventListener('popstate', () => go(viewFromLocation(), false));
