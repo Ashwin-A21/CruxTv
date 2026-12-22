@@ -207,6 +207,7 @@ footer a{font-weight:600;text-underline-offset:3px}
   .rbar .btn{padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.grp{display:block;font-size:10px;font-weight:400;color:var(--mut);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.credit{font-size:12px;color:var(--mut);padding:6px 2px 10px}.credit a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -575,13 +576,13 @@ VIEWS.manga = {
       <div class="h3">Chapters <span id="cn"></span></div><div class="chs" id="chs"><span class="mono" style="color:var(--mut)">Loading…</span></div></div>`);
     this.md('statistics/manga/' + m.id).then(s => { const r = s.statistics[m.id]; $('#rate') && ($('#rate').textContent = (r.rating.average ? r.rating.average.toFixed(1) + ' / 10' : '–') + (r.follows ? ' · ' + (r.follows > 999 ? (r.follows / 1000).toFixed(1) + 'k' : r.follows) + ' follows' : '')); }).catch(() => $('#rate') && ($('#rate').textContent = '–'));
     try {
-      const qs = new URLSearchParams({ limit: 500, 'order[chapter]': 'asc', includeExternalUrl: 0 }); qs.append('translatedLanguage[]', 'en'); ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r));
+      const qs = new URLSearchParams({ limit: 500, 'order[chapter]': 'asc', includeExternalUrl: 0 }); qs.append('includes[]', 'scanlation_group'); qs.append('translatedLanguage[]', 'en'); ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r));
       const d = await this.md(`manga/${m.id}/feed?` + qs), seen = new Set();
-      d.data.forEach(c => { const k = c.attributes.chapter; if (c.attributes.pages && !seen.has(k)) { seen.add(k); this.chs.push({ id: c.id, n: c.attributes.chapter ?? '?', title: c.attributes.title }); } });
+      d.data.forEach(c => { const k = c.attributes.chapter; if (c.attributes.pages && !seen.has(k)) { seen.add(k); this.chs.push({ id: c.id, n: c.attributes.chapter ?? '?', title: c.attributes.title, grp: c.relationships.filter(r => r.type === 'scanlation_group').map(r => r.attributes?.name).filter(Boolean).join(', ') }); } });
       if (this.m !== m || !$('#chs')) return;
       $('#cn').textContent = this.chs.length || '';
       if (!this.chs.length) { $('#chs').outerHTML = '<p class="sub">No free English chapters available. This title is probably licensed and only offered by its official publisher.</p>'; return; }
-      $('#chs').innerHTML = this.chs.map((c, i) => `<button class="btn" data-i="${i}" title="${esc(c.title || '')}">Ch ${esc(c.n)}</button>`).join('');
+      $('#chs').innerHTML = this.chs.map((c, i) => `<button class="btn" data-i="${i}" title="${esc([c.title, c.grp && 'by ' + c.grp].filter(Boolean).join(' · '))}">Ch ${esc(c.n)}${c.grp ? `<small class="grp">${esc(c.grp)}</small>` : ''}</button>`).join('');
       $('#chs').onclick = e => { const b = e.target.closest('[data-i]'); if (b) this.read(+b.dataset.i); };
       const saved = +localStorage['mg_' + m.id], start = saved >= 0 && saved < this.chs.length ? saved : 0;
       $('#cta').innerHTML = `<button class="btn solid" id="go1">${localStorage['mg_' + m.id] != null ? 'Continue · Ch ' + esc(this.chs[start].n) : 'Start reading · Ch ' + esc(this.chs[0].n)}</button><button class="btn" id="go2">Latest · Ch ${esc(this.chs[this.chs.length - 1].n)}</button>`;
@@ -593,14 +594,14 @@ VIEWS.manga = {
     { const rec = JSON.parse(localStorage.mg_recent || '[]').filter(x => x.id !== this.m.id); rec.unshift({ id: this.m.id, t: this.title(this.m), c: this.cover(this.m, 256), n: c.n }); localStorage.mg_recent = JSON.stringify(rec.slice(0, 12)); }
     document.querySelectorAll('#chs .btn').forEach((b, k) => b.classList.toggle('on', k === i));
     const box = $('#rd'), last = i >= this.chs.length - 1;
-    box.innerHTML = `<div class="rbar"><button class="btn" id="rp" ${i ? '' : 'disabled'}>‹ Prev</button><b>Chapter ${esc(c.n)}${c.title ? ' · ' + esc(c.title) : ''}</b><button class="btn" id="rn" ${last ? 'disabled' : ''}>Next ›</button></div><div class="reader"><div class="state" style="color:#aaa">Loading pages…</div></div>`;
+    box.innerHTML = `<div class="rbar"><button class="btn" id="rp" ${i ? '' : 'disabled'}>‹ Prev</button><b>Chapter ${esc(c.n)}${c.title ? ' · ' + esc(c.title) : ''}</b><button class="btn" id="rn" ${last ? 'disabled' : ''}>Next ›</button></div><div class="credit">${c.grp ? 'Translated by <b>' + esc(c.grp) + '</b> · ' : 'Uploaded to MangaDex · '}Source: <a href="https://mangadex.org/chapter/${c.id}" target="_blank" rel="noopener">MangaDex</a></div><div class="reader"><div class="state" style="color:#aaa">Loading pages…</div></div>`;
     $('#rp').onclick = () => this.read(i - 1); $('#rn').onclick = () => this.read(i + 1);
     box.scrollIntoView({ block: 'start' });
     try {
       const d = await this.md('at-home/server/' + c.id); if (this.ci !== i) return;
       const files = d.chapter.dataSaver, h = d.chapter.hash;
       $('.reader').innerHTML = files.map((f, k) => `<img loading="lazy" src="${esc(px(`${d.baseUrl}/data-saver/${h}/${f}`))}" alt="Page ${k + 1} of ${files.length}">`).join('') +
-        `<div class="end"><span class="mono" style="color:var(--mut)">End of chapter ${esc(c.n)} · ${files.length} pages</span><br><br>${last ? '' : `<button class="btn solid" onclick="VIEWS.manga.read(${i + 1})">Next chapter ›</button>`}</div>`;
+        `<div class="end"><span class="mono" style="color:var(--mut)">End of chapter ${esc(c.n)} · ${files.length} pages${c.grp ? ' · Translated by ' + esc(c.grp) : ''}</span><br><br>${last ? '' : `<button class="btn solid" onclick="VIEWS.manga.read(${i + 1})">Next chapter ›</button>`}</div>`;
     } catch { $('.reader').innerHTML = '<div class="state">This chapter could not be loaded. Try another one.</div>'; }
   }
 };
