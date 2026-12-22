@@ -343,18 +343,21 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); close
 
 // Paged list. loader(page) -> { items:[cardOpts], more:boolean, total? }
 function feed(loader, cls = '') {
-  const my = ++token, grid = $('#grid'); let page = 0;
+  const my = ++token, grid = $('#grid'); let page = 0, first = true;
   grid.className = 'grid ' + cls; grid.innerHTML = '<div class="state">Loading…</div>'; setMore(false);
+  loading = false; // a new list replaces any request still running for the old one
   const next = async () => {
-    if (loading) return; loading = true;
+    if (loading || my !== token) return; loading = true;
     try {
       const r = await loader(page++); if (my !== token) return;
-      if (page === 1) { grid.innerHTML = ''; $('#count').textContent = r.total != null ? r.total.toLocaleString() + ' titles' : ''; }
-      if (page === 1 && !r.items.length) grid.innerHTML = '<div class="state">Nothing found</div>';
+      if (first) { grid.innerHTML = ''; $('#count').textContent = r.total != null ? r.total.toLocaleString() + ' titles' : ''; }
       const f = document.createDocumentFragment(); r.items.forEach(i => f.appendChild(card(i))); grid.appendChild(f);
+      if (first && !r.items.length && !r.more) grid.innerHTML = '<div class="state">Nothing found</div>';
+      if (r.items.length) first = false;
+      if (!r.items.length && r.more) { loading = false; return next(); } // every title on this page was filtered out: fetch the next one
       setMore(r.more);
-    } catch (e) { if (my === token) { setMore(false); if (page === 1) grid.innerHTML = `<div class="state">Couldn’t load this right now (${esc(e.message)}). Try again shortly.</div>`; } }
-    finally { loading = false; }
+    } catch (e) { if (my === token) { setMore(false); if (first) grid.innerHTML = `<div class="state">Couldn’t load this right now (${esc(e.message)}). Try again shortly.</div>`; } }
+    finally { if (my === token) loading = false; }
   };
   pager = next; next();
 }
@@ -495,6 +498,26 @@ VIEWS.manga = {
   },
   sync() { const rev = Object.keys(MSORT).find(k => MSORT[k] === this.sort); setQuery({ genre: this.tag ? slug((this.tags.find(t => t[0] === this.tag) || [0, ''])[1]) : '', sort: rev === 'followed' ? '' : rev, q: this.q }); },
   search(q) { this.q = q; this.load(); },
+  rd: new Map(),
+  // MangaDex counts chapters that only link out to a publisher's site as "available".
+  // Keep only titles that have at least one chapter we can actually show.
+  async readable(list) {
+    const need = list.filter(m => !this.rd.has(m.id));
+    try {
+      const withLatest = need.filter(m => m.attributes.latestUploadedChapter);
+      if (withLatest.length) {
+        const qs = new URLSearchParams({ limit: 100, includeExternalUrl: 0 });
+        withLatest.forEach(m => qs.append('ids[]', m.attributes.latestUploadedChapter));
+        qs.append('translatedLanguage[]', 'en'); ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r));
+        (await this.md('chapter?' + qs)).data.forEach(c => { const id = c.relationships.find(r => r.type === 'manga')?.id; if (id && c.attributes.pages > 0) this.rd.set(id, true); });
+      }
+      const rest = need.filter(m => !this.rd.has(m.id));
+      for (let i = 0; i < rest.length; i += 4) await Promise.all(rest.slice(i, i + 4).map(async m => {
+        try { this.rd.set(m.id, (await this.md('manga/' + m.id + '/feed?limit=1&includeExternalUrl=0&translatedLanguage[]=en')).total > 0); } catch { this.rd.set(m.id, true); }
+      }));
+    } catch {}
+    return list.filter(m => this.rd.get(m.id) !== false);
+  },
   listItem(m) { return { title: this.title(m), sub: [m.attributes.year, m.attributes.status].filter(Boolean).join(' · '), label: { ko: 'Manhwa', zh: 'Manhua' }[m.attributes.originalLanguage] || '', img: this.cover(m, 512), open: () => this.open(m) }; },
   shelf(title, items, onClear) {
     const el = document.createElement('section'); el.className = 'shelf';
@@ -511,9 +534,9 @@ VIEWS.manga = {
     if (recent.length) box.appendChild(this.shelf('Continue reading', recent.map(r => ({ title: r.t, sub: 'Chapter ' + r.n, img: r.c, open: () => this.openId(r.id) })), () => { localStorage.removeItem('mg_recent'); this.shelves(); }));
     try {
       if (!this.latest || Date.now() - this.latest.t > 300000) {
-        const qs = new URLSearchParams({ limit: 14, 'order[latestUploadedChapter]': 'desc' });
-        ['cover_art', 'author'].forEach(x => qs.append('includes[]', x)); ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r)); qs.append('availableTranslatedLanguage[]', 'en');
-        this.latest = { t: Date.now(), d: (await this.md('manga?' + qs)).data };
+        const qs = new URLSearchParams({ limit: 20, 'order[latestUploadedChapter]': 'desc' });
+        ['cover_art', 'author'].forEach(x => qs.append('includes[]', x)); ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r)); qs.append('availableTranslatedLanguage[]', 'en'); qs.append('hasAvailableChapters', 'true');
+        this.latest = { t: Date.now(), d: (await this.readable((await this.md('manga?' + qs)).data)).slice(0, 12) };
       }
       if (my !== this.stok || this.q || this.tag) return;
       box.appendChild(this.shelf('Recently updated', this.latest.d.map(m => this.listItem(m))));
@@ -528,11 +551,11 @@ VIEWS.manga = {
     this.shelves();
     feed(async p => {
       const qs = new URLSearchParams(); qs.set('limit', 30); qs.set('offset', p * 30); qs.append('includes[]', 'cover_art'); qs.append('includes[]', 'author');
-      ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r)); qs.append('availableTranslatedLanguage[]', 'en');
+      ['safe', 'suggestive'].forEach(r => qs.append('contentRating[]', r)); qs.append('availableTranslatedLanguage[]', 'en'); qs.append('hasAvailableChapters', 'true');
       if (this.q) qs.set('title', this.q); else qs.set('order[' + this.sort + ']', 'desc');
       if (this.tag) qs.append('includedTags[]', this.tag);
-      const d = await this.md('manga?' + qs);
-      return { total: d.total, more: d.offset + d.limit < d.total, items: d.data.map(m => ({ title: this.title(m), sub: [m.attributes.year, m.attributes.status].filter(Boolean).join(' · '), label: { ko: 'Manhwa', zh: 'Manhua' }[m.attributes.originalLanguage] || '', img: this.cover(m, 512), open: () => this.open(m) })) };
+      const d = await this.md('manga?' + qs); const ok = await this.readable(d.data);
+      return { more: d.offset + d.limit < d.total, items: ok.map(m => ({ title: this.title(m), sub: [m.attributes.year, m.attributes.status].filter(Boolean).join(' · '), label: { ko: 'Manhwa', zh: 'Manhua' }[m.attributes.originalLanguage] || '', img: this.cover(m, 512), open: () => this.open(m) })) };
     });
   },
   title: m => m.attributes.title.en || Object.values(m.attributes.title)[0],
